@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head><title>My Hobbies</title>
+    <link rel="stylesheet" href="myhobbiesstyles.css"></head>
+    <body>
+        <nav>
+            <div><button onclick="this.innerHTML = 'Thanks!'">Click me!</button></div>
+            <div><button onclick="body.style.backgroundColor = '#AA0000'">Change Color</button></div>
+            <div><button id="counthobbies">Show Number Hobbies</button></div>
+
+
+        </nav>
+        <div id="hobbiessection">
+        <h1><mark>My Hobbies</mark></h1>
+        <ul>
+            <li>Analog Photography</li>
+            <li>Experimental Pinhole Photography</li>
+            <li>Skateboarding</li>
+            <li>Coding</li>
+        </ul>
+        </div>
+        <div id="moviessection">
+        <h1><mark>Top 5 Movies</mark></h1>
+        <ol>
+            <li>Lost in Translation</li>
+            <li>Fear and Loathing in Las Vegas</li>
+            <li>Goodfellas</li>
+            <li>Deuce Bigelow: European Gigolow</li>
+            <li>Terminator 2</li>
+        </ol>
+        </div>
+    <script>
+        const element = document.getElementById("counthobbies");
+        element.addEventListener("click",count);
+
+        function count() {
+            const total = document.querySelectorAll('#hobbiessection ul li').length;
+            /* console.log(total); --> */
+            element.textContent = total
+        }
+    </script>
+    </body>
+</html>

@@ -1,0 +1,33 @@
+body {
+    background-color: beige;
+}
+
+.dark-mode {
+    background-color: black;
+    color: white;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+nav div {
+    border: 1px solid black;
+    margin: 5px;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: bisque;
+}
+
+nav div:hover {
+    border: 3px solid black;
+    background-color: aliceblue;
+}
+
+.card {
+    border: 1px solid black;
+    margin: 10px;
+}
+

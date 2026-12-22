@@ -1,0 +1,30 @@
+mark{
+    background-color: yellowgreen;
+}
+
+body {
+    background-color: antiquewhite;
+}
+
+#hobbiessection {
+    width: 300px;
+    background-color: azure;
+}
+
+#moviessection {
+    width: 300px;
+    background-color: burlywood;
+}
+
+ol {
+    border: 10px solid black; 
+    padding: 50px;
+    margin: 30px;
+
+}
+
+ul {
+    border: 10px solid black; 
+    padding: 50px;
+    margin: 30px;
+}

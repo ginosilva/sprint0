@@ -1,0 +1,16 @@
+body {
+    background-color: antiquewhite;
+}
+
+#header {
+    background-color: beige; text-align: center; padding: 20px;
+}
+
+img {
+    width: 300px;
+    border-radius: 15px;
+}
+
+dd {
+    margin-bottom: 50px;
+}

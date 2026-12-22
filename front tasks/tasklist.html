@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<head>
+    <title>Task List</title>
+</head>
+<body>
+    <html>
+        <h1>Task Manager</h1>
+        <form action="" id="taskaddform">
+            <h2>Add Task</h2>
+            <label for="task"><b>Task to add</b></label><br>
+            <input type="text" id="tasktoadd" name="task" required><br>
+            <input type="submit" value="Submit">
+        </form>
+        <form action="" id="taskdelform">
+            <h2>Add Task</h2>
+            <label for="task"><b>Task to delete</b></label><br>
+            <input type="text" id="tasktodel" name="task"><br>
+            <input type="submit" value="Submit">
+        </form>
+        <div id="taskdisplay">
+        <h1>Tasks added:</h1> <h3 id="counter"> 0 </h3>
+            <ul id="tasklist">
+            </ul>
+        </div>
+    </html>
+
+<script>
+const taskList = [] /*create empty task array*/
+document.getElementById("taskaddform").addEventListener("submit", addtask) /*get form element, listen for submit, run addtask function*/
+
+function addtask(event) { /*pass in the event (when submit happens)*/
+    event.preventDefault(); /*prevent refresh of page*/
+    const task = document.getElementById("tasktoadd").value; /*grab the task from the text box*/
+    taskList.push(task); /*append it to the array*/
+    document.querySelector('ul').innerHTML = ''
+    for (t of taskList) {
+    let taskli = document.createElement("li");
+    taskli.textContent = t;
+    document.querySelector('ul').append(taskli);
+    } 
+    let count = taskList.length
+    document.getElementById('counter').innerHTML = count
+
+    console.log(taskList);
+}
+
+document.getElementById("taskdelform").addEventListener("submit", deltask)
+
+function deltask(event) { 
+    event.preventDefault(); 
+    const task = document.getElementById("tasktodel").value; 
+    const delposition = taskList.indexOf(task)
+    taskList.splice(delposition,1)
+    document.querySelector('ul').innerHTML = ''
+    for (t of taskList) {
+    const taskli = document.createElement("li");
+    taskli.textContent = t;
+    document.querySelector('ul').append(taskli);
+    } 
+    let count = taskList.length
+    document.getElementById('counter').innerHTML = count
+    console.log(taskList);
+}
+/*
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+fruits.splice(0, 1);
+*/
+/*document.getElementById("taskdelform").addEventListener("submit", deltask) /*get form element, listen for submit, run deltask function
+
+function deltask(event) { 
+    event.preventDefault(); 
+    const task = document.getElementById("tasktodel").value; 
+    taskList.push(task);
+    const taskli = document.createElement("li");
+    taskli.textContent = task;
+    document.querySelector('ul').append(taskli);
+    console.log(taskList);
+}
+/*
+/*now we need to first create a const which is the element to be added, then grab the task somehow and add that to the element
+
+        const revealsection = document.getElementById("addsection");
+        revealsection.addEventListener("click",reveal);
+
+        function reveal() {
+            const newtask = document.createElement("dt");
+            const newsectiontext = document.createElement("dd");
+            const newsectionimage = document.createElement("img");
+            const boldtext = document.createElement("b");
+            newsectionimage.src = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFiX0HXMRDt4-vyZfZDBDPy8e7TuqCIlrfY565SqMeEIM2NQnfs_0KA3Vm&s=10';
+            newsectionimage.alt = 'The front of Bina Bar'
+            boldtext.textContent = 'Bina';
+            newsectiontitle.prepend(boldtext)
+            newsectiontext.textContent = 'A really cool bar in the Kadikoy Neighborhood, its in the center of nightlife in that area. Incredible cocktails, really good food. A hidden gem!';
+            document.querySelector('dl').append(newsectionimage,newsectiontitle,newsectiontext);
+            revealsection.textContent = 'Hide Secret'*/
+
+
+</script>
+
+</body>

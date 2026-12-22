@@ -1,0 +1,86 @@
+<!DOCTYPE html> <html>
+    <head>
+        <title>Istanbul Tourist Guide</title>
+        <link rel="stylesheet" href="istanbulguidestyles.css">
+    </head>
+    <body>
+        <div id="header">
+        <h1>Istanbul Tourist Guide</h1> </div>
+        <h2>Introduction</h2>
+        <nav>
+            <button id="toggleimages">Remove Images</button>
+            <button id="changetitle">Translate Title</button>
+            <button id="addsection">Reveal Secret</button>
+            <button id="hidesection">Hide Secret</button>
+        </nav>
+        <p>
+            Istanbul is the largest city in Türkiye, a country on the border between Europe and Asian. Split by the Bosphorus strait,
+            it has a fascinating history stretching thousands of years, having grown into a vibrant modern metropolis. With its 
+            warm people and incredible food, it is truly a destination that everyone should visit once in their lives.
+        </p>
+        <dl>
+            <img src="https://cdn.britannica.com/04/188504-050-1C761AAE/Interior-Hagia-Sophia-Istanbul.jpg" alt="picture of hagia sophia">
+            <dt><b>Hagia Sofia</b></dt>
+            <dd>Hagia Sophia, or “Holy Wisdom,” is one of the world’s most innovative architectural marvels. 
+                The building, located in present-day Istanbul, Turkey, embodies a complex history of conversion, 
+                both within its walls and through its larger socio-political contexts. </dd>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1ulMwbrlmfwY1JBK5o-OL8P7N1gXyI2Tbg8oxYA7ODhQ4n5Dqz-K12P4&s=10" alt="picture of hagia sophia">
+            <dt><b>Kadikoy Neighborhood</b></dt>
+            <dd>Karaköy is a historic waterfront neighborhood in Istanbul's Beyoğlu district, located at the mouth of the 
+                Golden Horn and Bosphorus just north of the Galata Bridge. Once a bustling medieval Genoese trading port and 
+                Ottoman financial center, it now boasts modern cafés, art spaces, and waterfront redevelopment.</dd>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlhXYgu07Of-t6Ho5qVBnJFA7gmXkh_ZK1yhvZKr4Ku13ouIX4y49rS-c&s=10" alt="picture of hagia sophia">
+            <dt><b>Basilica Cistern</b></dt>
+            <dd>The Basilica Cistern (Yerebatan Sarnıcı) is an atmospheric 6th-century underground reservoir in Istanbul 
+                supported by 336 illuminated marble columns, famous for two massive Roman Medusa head carvings used as column bases.</dd>
+        </dl>
+        <a href="https://visit.istanbul/">Istanbul Tourism Website</a>
+        <script>
+        const togglebutton = document.getElementById("toggleimages");
+        togglebutton.addEventListener("click",toggle);
+
+        function toggle() {
+            const images = document.querySelectorAll('img');
+            /* console.log(total); --> */
+            images.forEach(img => img.remove());
+        }
+
+        const changetitle = document.getElementById("changetitle");
+        changetitle.addEventListener("click",translate);
+
+        function translate() {
+            const title = document.querySelector('h1');
+            /* console.log(total); --> */
+            title.textContent = 'İstanbul Turist Rehberi';
+        }
+
+        const revealsection = document.getElementById("addsection");
+        revealsection.addEventListener("click",reveal);
+
+        function reveal() {
+            const newsectiontitle = document.createElement("dt");
+            const newsectiontext = document.createElement("dd");
+            const newsectionimage = document.createElement("img");
+            const boldtext = document.createElement("b");
+            newsectionimage.src = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFiX0HXMRDt4-vyZfZDBDPy8e7TuqCIlrfY565SqMeEIM2NQnfs_0KA3Vm&s=10';
+            newsectionimage.alt = 'The front of Bina Bar'
+            boldtext.textContent = 'Bina';
+            newsectiontitle.prepend(boldtext)
+            newsectiontext.textContent = 'A really cool bar in the Kadikoy Neighborhood, its in the center of nightlife in that area. Incredible cocktails, really good food. A hidden gem!';
+            document.querySelector('dl').append(newsectionimage,newsectiontitle,newsectiontext);
+            /*revealsection.textContent = 'Hide Secret'*/
+        }
+
+        const deletesection = document.getElementById("hidesection")
+        deletesection.addEventListener("click",hide);
+
+        function hide() {
+            document.querySelector("dl img:last-of-type").remove()
+            document.querySelector("dl dt:last-of-type").remove()
+            document.querySelector("dl dd:last-of-type").remove()
+
+        }
+
+        </script>
+    </body>
+</html>
